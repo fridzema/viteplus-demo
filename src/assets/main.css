@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-primary-50: oklch(0.97 0.02 250);
+  --color-primary-100: oklch(0.93 0.04 250);
+  --color-primary-200: oklch(0.86 0.08 250);
+  --color-primary-300: oklch(0.76 0.12 250);
+  --color-primary-400: oklch(0.66 0.17 250);
+  --color-primary-500: oklch(0.55 0.2 250);
+  --color-primary-600: oklch(0.47 0.2 250);
+  --color-primary-700: oklch(0.4 0.17 250);
+  --color-primary-800: oklch(0.34 0.14 250);
+  --color-primary-900: oklch(0.27 0.1 250);
+
+  --color-vue-green: oklch(0.72 0.19 155);
+  --color-vue-green-dark: oklch(0.52 0.14 155);
+
+  --color-surface: oklch(0.99 0 0);
+  --color-surface-dark: oklch(0.15 0.01 260);
+  --color-surface-elevated: oklch(1 0 0);
+  --color-surface-elevated-dark: oklch(0.2 0.01 260);
+  --color-surface-code: oklch(0.96 0.005 260);
+  --color-surface-code-dark: oklch(0.18 0.015 260);
+
+  --color-text-primary: oklch(0.15 0.01 260);
+  --color-text-primary-dark: oklch(0.93 0.005 260);
+  --color-text-secondary: oklch(0.45 0.02 260);
+  --color-text-secondary-dark: oklch(0.7 0.01 260);
+
+  --color-border: oklch(0.9 0.005 260);
+  --color-border-dark: oklch(0.28 0.015 260);
+}
+
+body {
+  background-color: var(--color-surface);
+  color: var(--color-text-primary);
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+
+.dark body {
+  background-color: var(--color-surface-dark);
+  color: var(--color-text-primary-dark);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: oklch(0.7 0 0);
+  border-radius: 3px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: oklch(0.4 0 0);
+}
+
+/* Tooltip styles */
+[data-tooltip] {
+  position: relative;
+}
+
+[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: all 0.2s;
+  background: oklch(0.2 0.01 260);
+  color: oklch(0.95 0 0);
+  z-index: 50;
+}
+
+[data-tooltip]:hover::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
